@@ -1,4 +1,4 @@
-name: Update RSS Feeds
+name: Update RSS Feeds & Deploy
 
 on:
   schedule:
@@ -7,14 +7,24 @@ on:
     branches: [ main ]
     paths:
       - 'blogs.json'
+      - 'index.html'
       - 'scripts/fetch-rss.mjs'
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
-  update-feeds:
+  update-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -38,3 +48,15 @@ jobs:
           git add data/feed.json feed.xml blogs.opml
           git diff --staged --quiet || git commit -m "chore: update RSS feeds [skip ci]"
           git push
+
+      - name: Clean temporary files
+        run: rm -rf node_modules
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
