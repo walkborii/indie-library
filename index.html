@@ -202,6 +202,13 @@
       border: 1px solid var(--border);
       margin-top: 10px;
     }
+    .about-list {
+      padding-left: 20px;
+      color: var(--muted);
+    }
+    .about-list li {
+      margin-bottom: 6px;
+    }
     .pagination {
       display: flex;
       justify-content: center;
@@ -288,15 +295,23 @@
         themeDark: '어둡게',
         themeLight: '밝게',
         aboutHeading: '설치형 개인 블로그를 위한 조용한 공간',
-        aboutBody: '독립서재는 대형 플랫폼과 알고리즘에서 벗어나 WordPress(설치형), Hugo, Ghost, Jekyll, Astro 또는 직접 만든 공간에서 글을 쓰는 개인 블로거들의 최신 글을 RSS로 모아 보여주는 곳입니다.',
+        aboutBody: '독립서재는 대형 플랫폼과 알고리즘에서 벗어나 WordPress(설치형), Hugo, Ghost, Jekyll, Astro, Textcube 또는 직접 만든 공간에서 글을 쓰는 개인 블로거들의 글을 RSS로 모아 보여주는 곳입니다.',
         criteriaTitle: '등록 기준',
         criteria: [
           '개인이 직접 운영·집필하는 설치형 또는 독립형 블로그일 것',
           '유효한 RSS 또는 Atom 피드를 제공할 것',
           '가입형 플랫폼(네이버, 브런치, 벨로그 등), 기업·언론사, 스팸 블로그 제외'
         ],
+        howTitle: '운영 방식',
+        howItems: [
+          '자동 수집: 매시간(1시간 주기) 등록된 블로그의 RSS/Atom 피드를 자동으로 확인해 새 글을 반영합니다.',
+          '글 누적 보관: 블로그당 최대 200개(전체 최대 5,000개)의 글을 누적 보관하여, 과거 글도 검색이나 랜덤 글로 다시 발견할 수 있습니다.',
+          '자동 카테고리: 등록된 블로그가 사용하는 툴(WordPress, Textcube, Bird 등)에 따라 상단 필터 카테고리가 자동으로 생성됩니다.',
+          'RSS · OPML 제공: 등록된 모든 블로그를 한 번에 구독할 수 있도록 통합 RSS와 OPML 파일을 자동 생성합니다.',
+          '초경량 운영: 별도 서버나 광고·추적 없이 GitHub Actions와 GitHub Pages만으로 조용하게 운영됩니다.'
+        ],
         submitTitle: '블로그 등록 신청',
-        submitDesc: '새로운 블로그 툴(예: Bird 등)을 사용 중이더라도 등록되면 카테고리가 자동으로 추가됩니다.',
+        submitDesc: '새로운 블로그 툴을 사용 중이더라도 등록되면 카테고리가 자동으로 추가됩니다. 신청 후 운영자 확인을 거쳐 반영됩니다.',
         submitBtn: '등록 신청하기 →'
       },
       ja: {
@@ -316,15 +331,23 @@
         themeDark: 'ダーク',
         themeLight: 'ライト',
         aboutHeading: 'セルフホスト個人ブログのための静かな場所',
-        aboutBody: '独立書斎は、WordPress・Hugo・Ghost・Jekyll・Astroや自作サイトなど、独立した空間で綴られる個人ブログの新着記事をRSSで静かに集めるメタブログです。',
+        aboutBody: '独立書斎は、WordPress・Hugo・Ghost・Jekyll・Astro・Textcubeや自作サイトなど、独立した空間で綴られる個人ブログの記事をRSSで静かに集めるメタブログです。',
         criteriaTitle: '登録基準',
         criteria: [
           '個人が自ら運営・執筆しているセルフホストまたは独自構築ブログであること',
           '有効なRSSまたはAtomフィードを提供していること',
           '企業ブログ・ニュースサイト・自動生成スパムブログは対象外'
         ],
+        howTitle: '運営の仕組み',
+        howItems: [
+          '自動収集：1時間ごとに登録ブログのRSS/Atomフィードを自動巡回し、新着記事を反映します。',
+          '記事の蓄積：ブログごとに最大200件（全体最大5,000件）まで記事を蓄積するため、過去の記事も検索やランダムから見つけられます。',
+          '自動カテゴリー：登録ブログの使用ツール（WordPress、Textcube、Birdなど）に応じてフィルターカテゴリーが自動で追加されます。',
+          'RSS・OPML対応：登録ブログをまとめて購読できる統合RSSとOPMLファイルを自動生成しています。',
+          '超軽量運営：サーバーや広告・トラッキングなしで、GitHub ActionsとGitHub Pagesのみで静かに運営されています。'
+        ],
         submitTitle: 'ブログ登録申請',
-        submitDesc: '新しいブログツール（例：Birdなど）も登録されるとカテゴリーが自動的に追加されます。',
+        submitDesc: '新しいブログツールでも登録されるとカテゴリーが自動的に追加されます。申請後、管理者の確認を経て反映されます。',
         submitBtn: '登録を申請する →'
       },
       en: {
@@ -344,15 +367,23 @@
         themeDark: 'Dark',
         themeLight: 'Light',
         aboutHeading: 'A quiet index for self-hosted personal blogs',
-        aboutBody: 'Indie Library aggregates RSS feeds from independent personal blogs built with self-hosted WordPress, Hugo, Ghost, Jekyll, Astro, or custom code—free from algorithms and noise.',
+        aboutBody: 'Indie Library aggregates RSS feeds from independent personal blogs built with self-hosted WordPress, Hugo, Ghost, Jekyll, Astro, Textcube, or custom code—free from algorithms and noise.',
         criteriaTitle: 'Guidelines',
         criteria: [
           'Personal blog written by a human on a self-hosted or custom-built site',
           'Provides a valid RSS or Atom feed',
           'No corporate blogs, news outlets, or AI spam sites'
         ],
+        howTitle: 'How it works',
+        howItems: [
+          'Automated Updates: RSS/Atom feeds from listed blogs are fetched automatically every hour.',
+          'Post Archiving: Up to 200 posts per blog (5,000 posts total) are archived so older posts remain discoverable via search and Random.',
+          'Auto Categories: Filter categories are automatically generated from the blog engines (WordPress, Textcube, Bird, etc.) of registered sites.',
+          'RSS & OPML: Combined RSS and OPML files are generated automatically for easy subscription in your feed reader.',
+          'Lightweight & Free: Runs statically on GitHub Actions and GitHub Pages without servers, ads, or tracking.'
+        ],
         submitTitle: 'Submit a Blog',
-        submitDesc: 'Any blog engine (e.g. Bird, WriteFreely, etc.) is automatically added as a filter category once listed.',
+        submitDesc: 'Any blog engine is automatically added as a filter category once listed. Submissions are reviewed before being added.',
         submitBtn: 'Submit your blog →'
       }
     };
@@ -390,187 +421,4 @@
 
     function setLang(lang, save) {
       state.lang = I18N[lang] ? lang : 'en';
-      if (save) localStorage.setItem('indie_lang', state.lang);
-      document.documentElement.lang = state.lang;
-      render();
-    }
-
-    function toggleTheme() {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('indie_theme', next);
-      renderChrome();
-    }
-
-    function formatDate(iso) {
-      if (!iso) return '';
-      const d = new Date(iso);
-      if (Number.isNaN(d.getTime())) return '';
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}.${m}.${day}`;
-    }
-
-    function switchTab(tab) {
-      state.tab = tab;
-      state.page = 1;
-      render();
-    }
-
-    function openRandom() {
-      const posts = state.data.posts || [];
-      if (!posts.length) return;
-      const pick = posts[Math.floor(Math.random() * posts.length)];
-      window.open(pick.link, '_blank', 'noopener,noreferrer');
-    }
-
-    function renderChrome() {
-      const t = I18N[state.lang];
-      document.title = t.title;
-      document.getElementById('siteTitle').textContent = t.title;
-      document.getElementById('nav-feed').textContent = t.navFeed;
-      document.getElementById('nav-blogs').textContent = t.navBlogs;
-      document.getElementById('nav-random').textContent = t.navRandom;
-      document.getElementById('nav-about').textContent = t.navAbout;
-
-      ['feed', 'blogs', 'about'].forEach(k => {
-        document.getElementById(`nav-${k}`).classList.toggle('active', state.tab === k);
-      });
-      ['ko', 'ja', 'en'].forEach(l => {
-        document.getElementById(`lang-${l}`).classList.toggle('active', state.lang === l);
-      });
-
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      document.getElementById('themeBtn').textContent = isDark ? t.themeLight : t.themeDark;
-      document.getElementById('updatedInfo').textContent =
-        state.data.updatedAt ? `${t.updatedPrefix}${formatDate(state.data.updatedAt)}` : '';
-    }
-
-    function escapeHtml(str = '') {
-      return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
-    }
-
-    function render() {
-      renderChrome();
-      const t = I18N[state.lang];
-      const app = document.getElementById('app');
-
-      if (state.tab === 'feed') {
-        // 엔진 목록 자동 추출
-        const engineMap = {};
-        (state.data.blogs || []).forEach(b => {
-          engineMap[b.engine] = (engineMap[b.engine] || 0) + 1;
-        });
-        const engines = Object.entries(engineMap).sort((a, b) => b[1] - a[1]);
-
-        const q = state.query.trim().toLowerCase();
-        const filtered = (state.data.posts || []).filter(p => {
-          const matchEngine = state.engine === 'ALL' || p.engine === state.engine;
-          const matchQuery = !q || p.title.toLowerCase().includes(q) || p.blogName.toLowerCase().includes(q);
-          return matchEngine && matchQuery;
-        });
-
-        const totalPages = Math.max(1, Math.ceil(filtered.length / state.perPage));
-        if (state.page > totalPages) state.page = totalPages;
-        const start = (state.page - 1) * state.perPage;
-        const pageItems = filtered.slice(start, start + state.perPage);
-
-        const pillsHtml = [
-          `<button class="pill ${state.engine === 'ALL' ? 'active' : ''}" onclick="setEngine('ALL')">${t.all}</button>`,
-          ...engines.map(([eng, cnt]) =>
-            `<button class="pill ${state.engine === eng ? 'active' : ''}" onclick="setEngine('${escapeHtml(eng)}')">${escapeHtml(eng)} ${cnt}</button>`
-          )
-        ].join('');
-
-        const listHtml = pageItems.length
-          ? `<ul class="post-list">${pageItems.map(p => `
-              <li class="post-item">
-                <div class="post-top">
-                  <a class="post-title" href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.title)}</a>
-                  <span class="post-date">${formatDate(p.date)}</span>
-                </div>
-                <div class="post-meta">
-                  <a href="${escapeHtml(p.blogUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.blogName)}</a>
-                  · ${escapeHtml(p.engine)}
-                </div>
-              </li>`).join('')}</ul>`
-          : `<div class="empty">${t.empty}</div>`;
-
-        const pagerHtml = totalPages > 1 ? `
-          <div class="pagination">
-            <button class="text-btn" ${state.page <= 1 ? 'disabled' : ''} onclick="goPage(${state.page - 1})">${t.prev}</button>
-            <span>${state.page} / ${totalPages}</span>
-            <button class="text-btn" ${state.page >= totalPages ? 'disabled' : ''} onclick="goPage(${state.page + 1})">${t.next}</button>
-          </div>` : '';
-
-        app.innerHTML = `
-          <div class="controls">
-            <div class="filters">${pillsHtml}</div>
-            <input class="search" type="search" value="${escapeHtml(state.query)}" placeholder="${t.searchPlaceholder}" oninput="setQuery(this.value)" />
-          </div>
-          ${listHtml}
-          ${pagerHtml}
-        `;
-      } else if (state.tab === 'blogs') {
-        const blogs = state.data.blogs || [];
-        app.innerHTML = `
-          <div class="toolbar">
-            <a href="./blogs.opml" download>${t.downloadOpml}</a>
-            <a href="./feed.xml" target="_blank">${t.rssLink}</a>
-          </div>
-          <ul class="blog-list">
-            ${blogs.map(b => `
-              <li class="blog-item">
-                <div class="blog-head">
-                  <a class="blog-name" href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(b.name)}</a>
-                  <span class="post-date">${escapeHtml(b.engine)}${b.lastPostDate ? ' · ' + formatDate(b.lastPostDate) : ''}</span>
-                </div>
-                ${b.description ? `<p class="blog-desc">${escapeHtml(b.description)}</p>` : ''}
-              </li>
-            `).join('')}
-          </ul>
-        `;
-      } else if (state.tab === 'about') {
-        app.innerHTML = `
-          <h2 style="font-size:17px; margin-top:0;">${t.aboutHeading}</h2>
-          <p>${t.aboutBody}</p>
-          <h3 style="font-size:15px; margin-top:26px;">${t.criteriaTitle}</h3>
-          <ul style="padding-left:20px; color:var(--muted);">
-            ${t.criteria.map(c => `<li>${c}</li>`).join('')}
-          </ul>
-          <div class="box" style="margin-top:28px;">
-            <strong style="display:block; margin-bottom:6px;">${t.submitTitle}</strong>
-            <p style="margin:0 0 12px; font-size:14px; color:var(--muted);">${t.submitDesc}</p>
-            <a href="${SUBMIT_URL}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600;">${t.submitBtn}</a>
-          </div>
-        `;
-      }
-    }
-
-    function setEngine(eng) { state.engine = eng; state.page = 1; render(); }
-    function setQuery(q) { state.query = q; state.page = 1; render(); }
-    function goPage(p) { state.page = p; render(); window.scrollTo(0, 0); }
-
-    async function init() {
-      const savedTheme = localStorage.getItem('indie_theme');
-      if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
-      state.lang = detectInitialLang();
-      render();
-      detectCountryLang();
-
-      try {
-        const res = await fetch('./data/feed.json?t=' + Math.floor(Date.now() / 60000));
-        if (res.ok) {
-          state.data = await res.json();
-          render();
-        }
-      } catch (e) {
-        console.warn('Could not load data/feed.json:', e);
-      }
-    }
-
-    init();
-  </script>
-</body>
-</html>
+      if (save) localStorage.setItem('indie
