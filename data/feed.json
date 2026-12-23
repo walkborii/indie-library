@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-23T22:43:58.817Z",
+  "updatedAt": "2026-12-23T22:51:20.203Z",
   "engines": {
     "WordPress": 1,
-    "Hugo": 1
+    "Textcube": 1
   },
   "blogs": [
     {
-      "name": "걸어가는 보리",
+      "name": "걷는보리 | 歩くぼり",
       "url": "https://walkbori.com",
       "rss": "https://walkbori.com/feed/",
       "engine": "WordPress",
@@ -18,14 +18,14 @@
     },
     {
       "name": "예시 블로그 (Hugo)",
-      "url": "https://example.org",
-      "rss": "https://example.org/index.xml",
-      "engine": "Hugo",
-      "description": "정적 사이트 생성기로 운영하는 기술·일상 블로그 (실제 블로그로 교체해 주세요)",
+      "url": "http://lunamoth.com",
+      "rss": "https://feeds.feedburner.com/Lunamoth",
+      "engine": "Textcube",
+      "description": "테스트사이트",
       "lang": "ko",
-      "lastPostDate": null,
-      "postCount": 0,
-      "status": "error"
+      "lastPostDate": "2026-12-07T12:49:40.000Z",
+      "postCount": 10,
+      "status": "ok"
     }
   ],
   "posts": [
@@ -33,7 +33,7 @@
       "title": "사랑은 비가 갠 뒤처럼 | 恋は雨上がりのように",
       "link": "https://walkbori.com/3598/",
       "date": "2026-12-20T01:30:27.000Z",
-      "blogName": "걸어가는 보리",
+      "blogName": "걷는보리 | 歩くぼり",
       "blogUrl": "https://walkbori.com",
       "engine": "WordPress",
       "lang": "ko"
@@ -42,7 +42,7 @@
       "title": "캠핑카에서의 삶 | キャンピングカーでの暮らし",
       "link": "https://walkbori.com/3566/",
       "date": "2026-12-19T02:11:08.000Z",
-      "blogName": "걸어가는 보리",
+      "blogName": "걷는보리 | 歩くぼり",
       "blogUrl": "https://walkbori.com",
       "engine": "WordPress",
       "lang": "ko"
@@ -51,7 +51,7 @@
       "title": "저녁에 할일 | 夜にやること",
       "link": "https://walkbori.com/3559/",
       "date": "2026-12-18T03:44:07.000Z",
-      "blogName": "걸어가는 보리",
+      "blogName": "걷는보리 | 歩くぼり",
       "blogUrl": "https://walkbori.com",
       "engine": "WordPress",
       "lang": "ko"
@@ -60,9 +60,99 @@
       "title": "다시, 블로그를 열며 | また、ブログを始めながら",
       "link": "https://walkbori.com/1/",
       "date": "2026-12-16T10:54:32.000Z",
-      "blogName": "걸어가는 보리",
+      "blogName": "걷는보리 | 歩くぼり",
       "blogUrl": "https://walkbori.com",
       "engine": "WordPress",
+      "lang": "ko"
+    },
+    {
+      "title": "2026년 올해의 게임: lunamoth 에디션",
+      "link": "http://lunamoth.biz/2325",
+      "date": "2026-12-07T12:49:40.000Z",
+      "blogName": "예시 블로그 (Hugo)",
+      "blogUrl": "http://lunamoth.com",
+      "engine": "Textcube",
+      "lang": "ko"
+    },
+    {
+      "title": "AKB48 - 奇跡が消えても (기적이 사라져도) 가사 한국어 번역",
+      "link": "http://lunamoth.biz/2324",
+      "date": "2026-12-02T15:15:40.000Z",
+      "blogName": "예시 블로그 (Hugo)",
+      "blogUrl": "http://lunamoth.com",
+      "engine": "Textcube",
+      "lang": "ko"
+    },
+    {
+      "title": "2025년 올해의 게임: lunamoth 에디션",
+      "link": "http://lunamoth.biz/2323",
+      "date": "2025-12-13T12:39:22.000Z",
+      "blogName": "예시 블로그 (Hugo)",
+      "blogUrl": "http://lunamoth.com",
+      "engine": "Textcube",
+      "lang": "ko"
+    },
+    {
+      "title": "TabHaiku",
+      "link": "http://lunamoth.biz/2322",
+      "date": "2025-10-01T13:31:27.000Z",
+      "blogName": "예시 블로그 (Hugo)",
+      "blogUrl": "http://lunamoth.com",
+      "engine": "Textcube",
+      "lang": "ko"
+    },
+    {
+      "title": "스웨이드 2025 부산 국제 록 페스티벌 내한 공연 후기 | Suede at Busan International Rock Festival 2025",
+      "link": "http://lunamoth.biz/2321",
+      "date": "2025-09-28T07:53:58.000Z",
+      "blogName": "예시 블로그 (Hugo)",
+      "blogUrl": "http://lunamoth.com",
+      "engine": "Textcube",
+      "lang": "ko"
+    },
+    {
+      "title": "MothNote",
+      "link": "http://lunamoth.biz/2320",
+      "date": "2025-09-01T07:34:00.000Z",
+      "blogName": "예시 블로그 (Hugo)",
+      "blogUrl": "http://lunamoth.com",
+      "engine": "Textcube",
+      "lang": "ko"
+    },
+    {
+      "title": "LunaTools",
+      "link": "http://lunamoth.biz/2319",
+      "date": "2025-04-19T13:46:00.000Z",
+      "blogName": "예시 블로그 (Hugo)",
+      "blogUrl": "http://lunamoth.com",
+      "engine": "Textcube",
+      "lang": "ko"
+    },
+    {
+      "title": "맞 5.2 (초경량 구글 크롬 마우스 제스처 확장 프로그램)",
+      "link": "http://lunamoth.biz/2318",
+      "date": "2025-04-13T12:52:17.000Z",
+      "blogName": "예시 블로그 (Hugo)",
+      "blogUrl": "http://lunamoth.com",
+      "engine": "Textcube",
+      "lang": "ko"
+    },
+    {
+      "title": "2024년 올해 최고의 지름",
+      "link": "http://lunamoth.biz/2317",
+      "date": "2024-12-24T14:22:20.000Z",
+      "blogName": "예시 블로그 (Hugo)",
+      "blogUrl": "http://lunamoth.com",
+      "engine": "Textcube",
+      "lang": "ko"
+    },
+    {
+      "title": "루나모스 @ 블루스카이",
+      "link": "http://lunamoth.biz/2316",
+      "date": "2024-11-27T07:07:45.000Z",
+      "blogName": "예시 블로그 (Hugo)",
+      "blogUrl": "http://lunamoth.com",
+      "engine": "Textcube",
       "lang": "ko"
     }
   ]
