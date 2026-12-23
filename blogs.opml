@@ -2,10 +2,12 @@
 <opml version="2.0">
   <head>
     <title>독립서재 - Subscriptions</title>
+    <dateCreated>Wed, 23 Dec 2026 22:43:58 GMT</dateCreated>
   </head>
   <body>
     <outline text="Self-hosted Personal Blogs">
       <outline type="rss" text="걸어가는 보리" title="걸어가는 보리" xmlUrl="https://walkbori.com/feed/" htmlUrl="https://walkbori.com" />
+      <outline type="rss" text="예시 블로그 (Hugo)" title="예시 블로그 (Hugo)" xmlUrl="https://example.org/index.xml" htmlUrl="https://example.org" />
     </outline>
   </body>
 </opml>
