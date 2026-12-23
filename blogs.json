@@ -1,6 +1,6 @@
 [
   {
-    "name": "걸어가는 보리",
+    "name": "걷는보리 | 歩くぼり",
     "url": "https://walkbori.com",
     "rss": "https://walkbori.com/feed/",
     "engine": "WordPress",
@@ -9,10 +9,10 @@
   },
   {
     "name": "예시 블로그 (Hugo)",
-    "url": "https://example.org",
-    "rss": "https://example.org/index.xml",
-    "engine": "Hugo",
-    "description": "정적 사이트 생성기로 운영하는 기술·일상 블로그 (실제 블로그로 교체해 주세요)",
+    "url": "http://lunamoth.com",
+    "rss": "https://feeds.feedburner.com/Lunamoth",
+    "engine": "Textcube",
+    "description": "테스트사이트",
     "lang": "ko"
   }
 ]
