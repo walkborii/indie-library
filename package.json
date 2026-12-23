@@ -1,0 +1,13 @@
+{
+  "name": "indie-library",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "설치형 개인 블로그 메타 사이트 (유지비 0원 자동 RSS 수집)",
+  "scripts": {
+    "update": "node scripts/fetch-rss.mjs"
+  },
+  "dependencies": {
+    "rss-parser": "^3.13.0"
+  }
+}

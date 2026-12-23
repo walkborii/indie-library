@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>독립서재 — 설치형 개인 블로그 모아보기</title>
+  <link rel="alternate" type="application/rss+xml" title="독립서재 통합 RSS" href="./feed.xml" />
+  <style>
+    :root {
+      --bg: #fdfdfb;
+      --text: #1f1f1f;
+      --muted: #6e6e68;
+      --border: #e5e4de;
+      --visited: #7b7b75;
+      --accent: #111111;
+      --hover-bg: #f3f2ec;
+    }
+    [data-theme="dark"] {
+      --bg: #161615;
+      --text: #e6e5df;
+      --muted: #8f8e86;
+      --border: #2a2a27;
+      --visited: #7a7972;
+      --accent: #ffffff;
+      --hover-bg: #222220;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px 80px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Hiragino Sans", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      transition: background 0.2s, color 0.2s;
+    }
+    .wrap {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .brand {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+    }
+    .top-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+    }
+    nav {
+      display: flex;
+      gap: 14px;
+    }
+    nav button, .lang-switch button, .text-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    nav button:hover, nav button.active,
+    .lang-switch button:hover, .lang-switch button.active,
+    .text-btn:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 3px 9px;
+      font-size: 12.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pill:hover, .pill.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--hover-bg);
+    }
+    .search {
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 13.5px;
+      padding: 4px 2px;
+      width: 170px;
+      outline: none;
+    }
+    .search:focus { border-bottom-color: var(--accent); }
+    .post-list, .blog-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .post-item {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .post-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .post-title {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      word-break: keep-all;
+    }
+    .post-title:visited { color: var(--visited); }
+    .post-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .post-date {
+      flex-shrink: 0;
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .post-meta {
+      margin-top: 3px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .post-meta a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .post-meta a:hover { text-decoration: underline; }
+    .blog-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .blog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .blog-name {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .blog-name:hover { text-decoration: underline; }
+    .blog-desc {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .toolbar {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+    }
+    .toolbar a {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .toolbar a:hover { color: var(--accent); }
+    .box {
+      padding: 20px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      margin-top: 28px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 56px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .empty {
+      padding: 40px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    @media (max-width: 560px) {
+      .post-top { flex-direction: column; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand" id="siteTitle" onclick="switchTab('feed')">독립서재</div>
+      <div class="top-right">
+        <nav>
+          <button id="nav-feed" class="active" onclick="switchTab('feed')"></button>
+          <button id="nav-blogs" onclick="switchTab('blogs')"></button>
+          <button id="nav-random" onclick="openRandom()"></button>
+          <button id="nav-about" onclick="switchTab('about')"></button>
+        </nav>
+        <div class="lang-switch">
+          <button id="lang-ko" onclick="setLang('ko', true)">한국어</button>
+          <span>·</span>
+          <button id="lang-ja" onclick="setLang('ja', true)">日本語</button>
+          <span>·</span>
+          <button id="lang-en" onclick="setLang('en', true)">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app"></main>
+
+    <footer>
+      <span id="updatedInfo"></span>
+      <div>
+        <a href="./feed.xml" style="color:inherit; margin-right:12px;">RSS</a>
+        <a href="./blogs.opml" style="color:inherit; margin-right:12px;">OPML</a>
+        <button class="text-btn" id="themeBtn" onclick="toggleTheme()"></button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // 등록 신청 폼 URL (구글 폼 또는 GitHub Issue URL을 여기에 넣으세요)
+    const SUBMIT_URL = 'https://forms.gle/';
+
+    const I18N = {
+      ko: {
+        title: '독립서재',
+        navFeed: '최신 글',
+        navBlogs: '블로그 목록',
+        navRandom: '랜덤 글',
+        navAbout: '소개 · 등록',
+        all: '전체',
+        searchPlaceholder: '제목·블로그 검색',
+        empty: '표시할 글이 없습니다.',
+        prev: '이전',
+        next: '다음',
+        downloadOpml: 'OPML 다운로드',
+        rssLink: '통합 RSS',
+        updatedPrefix: '최근 수집: ',
+        themeDark: '어둡게',
+        themeLight: '밝게',
+        aboutHeading: '설치형 개인 블로그를 위한 조용한 공간',
+        aboutBody: '독립서재는 대형 플랫폼과 알고리즘에서 벗어나 WordPress(설치형), Hugo, Ghost, Jekyll, Astro 또는 직접 만든 공간에서 글을 쓰는 개인 블로거들의 최신 글을 RSS로 모아 보여주는 곳입니다.',
+        criteriaTitle: '등록 기준',
+        criteria: [
+          '개인이 직접 운영·집필하는 설치형 또는 독립형 블로그일 것',
+          '유효한 RSS 또는 Atom 피드를 제공할 것',
+          '가입형 플랫폼(네이버, 브런치, 벨로그 등), 기업·언론사, 스팸 블로그 제외'
+        ],
+        submitTitle: '블로그 등록 신청',
+        submitDesc: '새로운 블로그 툴(예: Bird 등)을 사용 중이더라도 등록되면 카테고리가 자동으로 추가됩니다.',
+        submitBtn: '등록 신청하기 →'
+      },
+      ja: {
+        title: '独立書斎',
+        navFeed: '新着記事',
+        navBlogs: 'ブログ一覧',
+        navRandom: 'ランダム',
+        navAbout: '概要・登録',
+        all: 'すべて',
+        searchPlaceholder: '記事・ブログ検索',
+        empty: '表示する記事がありません。',
+        prev: '前へ',
+        next: '次へ',
+        downloadOpml: 'OPMLダウンロード',
+        rssLink: '統合RSS',
+        updatedPrefix: '最終更新: ',
+        themeDark: 'ダーク',
+        themeLight: 'ライト',
+        aboutHeading: 'セルフホスト個人ブログのための静かな場所',
+        aboutBody: '独立書斎は、WordPress・Hugo・Ghost・Jekyll・Astroや自作サイトなど、独立した空間で綴られる個人ブログの新着記事をRSSで静かに集めるメタブログです。',
+        criteriaTitle: '登録基準',
+        criteria: [
+          '個人が自ら運営・執筆しているセルフホストまたは独自構築ブログであること',
+          '有効なRSSまたはAtomフィードを提供していること',
+          '企業ブログ・ニュースサイト・自動生成スパムブログは対象外'
+        ],
+        submitTitle: 'ブログ登録申請',
+        submitDesc: '新しいブログツール（例：Birdなど）も登録されるとカテゴリーが自動的に追加されます。',
+        submitBtn: '登録を申請する →'
+      },
+      en: {
+        title: 'Indie Library',
+        navFeed: 'Latest',
+        navBlogs: 'Blogs',
+        navRandom: 'Random',
+        navAbout: 'About · Submit',
+        all: 'All',
+        searchPlaceholder: 'Search posts or blogs',
+        empty: 'No posts found.',
+        prev: 'Prev',
+        next: 'Next',
+        downloadOpml: 'Download OPML',
+        rssLink: 'Combined RSS',
+        updatedPrefix: 'Updated: ',
+        themeDark: 'Dark',
+        themeLight: 'Light',
+        aboutHeading: 'A quiet index for self-hosted personal blogs',
+        aboutBody: 'Indie Library aggregates RSS feeds from independent personal blogs built with self-hosted WordPress, Hugo, Ghost, Jekyll, Astro, or custom code—free from algorithms and noise.',
+        criteriaTitle: 'Guidelines',
+        criteria: [
+          'Personal blog written by a human on a self-hosted or custom-built site',
+          'Provides a valid RSS or Atom feed',
+          'No corporate blogs, news outlets, or AI spam sites'
+        ],
+        submitTitle: 'Submit a Blog',
+        submitDesc: 'Any blog engine (e.g. Bird, WriteFreely, etc.) is automatically added as a filter category once listed.',
+        submitBtn: 'Submit your blog →'
+      }
+    };
+
+    let state = {
+      lang: 'ko',
+      tab: 'feed',
+      engine: 'ALL',
+      query: '',
+      page: 1,
+      perPage: 25,
+      data: { updatedAt: null, engines: {}, blogs: [], posts: [] }
+    };
+
+    function detectInitialLang() {
+      const saved = localStorage.getItem('indie_lang');
+      if (saved && I18N[saved]) return saved;
+      const nav = (navigator.language || '').toLowerCase();
+      if (nav.startsWith('ko')) return 'ko';
+      if (nav.startsWith('ja')) return 'ja';
+      return 'en';
+    }
+
+    async function detectCountryLang() {
+      if (localStorage.getItem('indie_lang')) return;
+      try {
+        const res = await fetch('https://ipapi.co/country/', { signal: AbortSignal.timeout(2500) });
+        if (!res.ok) return;
+        const country = (await res.text()).trim().toUpperCase();
+        if (country === 'KR') setLang('ko', false);
+        else if (country === 'JP') setLang('ja', false);
+        else if (country) setLang('en', false);
+      } catch (_) {}
+    }
+
+    function setLang(lang, save) {
+      state.lang = I18N[lang] ? lang : 'en';
+      if (save) localStorage.setItem('indie_lang', state.lang);
+      document.documentElement.lang = state.lang;
+      render();
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('indie_theme', next);
+      renderChrome();
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '';
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}.${m}.${day}`;
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      state.page = 1;
+      render();
+    }
+
+    function openRandom() {
+      const posts = state.data.posts || [];
+      if (!posts.length) return;
+      const pick = posts[Math.floor(Math.random() * posts.length)];
+      window.open(pick.link, '_blank', 'noopener,noreferrer');
+    }
+
+    function renderChrome() {
+      const t = I18N[state.lang];
+      document.title = t.title;
+      document.getElementById('siteTitle').textContent = t.title;
+      document.getElementById('nav-feed').textContent = t.navFeed;
+      document.getElementById('nav-blogs').textContent = t.navBlogs;
+      document.getElementById('nav-random').textContent = t.navRandom;
+      document.getElementById('nav-about').textContent = t.navAbout;
+
+      ['feed', 'blogs', 'about'].forEach(k => {
+        document.getElementById(`nav-${k}`).classList.toggle('active', state.tab === k);
+      });
+      ['ko', 'ja', 'en'].forEach(l => {
+        document.getElementById(`lang-${l}`).classList.toggle('active', state.lang === l);
+      });
+
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.getElementById('themeBtn').textContent = isDark ? t.themeLight : t.themeDark;
+      document.getElementById('updatedInfo').textContent =
+        state.data.updatedAt ? `${t.updatedPrefix}${formatDate(state.data.updatedAt)}` : '';
+    }
+
+    function escapeHtml(str = '') {
+      return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+
+    function render() {
+      renderChrome();
+      const t = I18N[state.lang];
+      const app = document.getElementById('app');
+
+      if (state.tab === 'feed') {
+        // 엔진 목록 자동 추출
+        const engineMap = {};
+        (state.data.blogs || []).forEach(b => {
+          engineMap[b.engine] = (engineMap[b.engine] || 0) + 1;
+        });
+        const engines = Object.entries(engineMap).sort((a, b) => b[1] - a[1]);
+
+        const q = state.query.trim().toLowerCase();
+        const filtered = (state.data.posts || []).filter(p => {
+          const matchEngine = state.engine === 'ALL' || p.engine === state.engine;
+          const matchQuery = !q || p.title.toLowerCase().includes(q) || p.blogName.toLowerCase().includes(q);
+          return matchEngine && matchQuery;
+        });
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / state.perPage));
+        if (state.page > totalPages) state.page = totalPages;
+        const start = (state.page - 1) * state.perPage;
+        const pageItems = filtered.slice(start, start + state.perPage);
+
+        const pillsHtml = [
+          `<button class="pill ${state.engine === 'ALL' ? 'active' : ''}" onclick="setEngine('ALL')">${t.all}</button>`,
+          ...engines.map(([eng, cnt]) =>
+            `<button class="pill ${state.engine === eng ? 'active' : ''}" onclick="setEngine('${escapeHtml(eng)}')">${escapeHtml(eng)} ${cnt}</button>`
+          )
+        ].join('');
+
+        const listHtml = pageItems.length
+          ? `<ul class="post-list">${pageItems.map(p => `
+              <li class="post-item">
+                <div class="post-top">
+                  <a class="post-title" href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.title)}</a>
+                  <span class="post-date">${formatDate(p.date)}</span>
+                </div>
+                <div class="post-meta">
+                  <a href="${escapeHtml(p.blogUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.blogName)}</a>
+                  · ${escapeHtml(p.engine)}
+                </div>
+              </li>`).join('')}</ul>`
+          : `<div class="empty">${t.empty}</div>`;
+
+        const pagerHtml = totalPages > 1 ? `
+          <div class="pagination">
+            <button class="text-btn" ${state.page <= 1 ? 'disabled' : ''} onclick="goPage(${state.page - 1})">${t.prev}</button>
+            <span>${state.page} / ${totalPages}</span>
+            <button class="text-btn" ${state.page >= totalPages ? 'disabled' : ''} onclick="goPage(${state.page + 1})">${t.next}</button>
+          </div>` : '';
+
+        app.innerHTML = `
+          <div class="controls">
+            <div class="filters">${pillsHtml}</div>
+            <input class="search" type="search" value="${escapeHtml(state.query)}" placeholder="${t.searchPlaceholder}" oninput="setQuery(this.value)" />
+          </div>
+          ${listHtml}
+          ${pagerHtml}
+        `;
+      } else if (state.tab === 'blogs') {
+        const blogs = state.data.blogs || [];
+        app.innerHTML = `
+          <div class="toolbar">
+            <a href="./blogs.opml" download>${t.downloadOpml}</a>
+            <a href="./feed.xml" target="_blank">${t.rssLink}</a>
+          </div>
+          <ul class="blog-list">
+            ${blogs.map(b => `
+              <li class="blog-item">
+                <div class="blog-head">
+                  <a class="blog-name" href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(b.name)}</a>
+                  <span class="post-date">${escapeHtml(b.engine)}${b.lastPostDate ? ' · ' + formatDate(b.lastPostDate) : ''}</span>
+                </div>
+                ${b.description ? `<p class="blog-desc">${escapeHtml(b.description)}</p>` : ''}
+              </li>
+            `).join('')}
+          </ul>
+        `;
+      } else if (state.tab === 'about') {
+        app.innerHTML = `
+          <h2 style="font-size:17px; margin-top:0;">${t.aboutHeading}</h2>
+          <p>${t.aboutBody}</p>
+          <h3 style="font-size:15px; margin-top:26px;">${t.criteriaTitle}</h3>
+          <ul style="padding-left:20px; color:var(--muted);">
+            ${t.criteria.map(c => `<li>${c}</li>`).join('')}
+          </ul>
+          <div class="box" style="margin-top:28px;">
+            <strong style="display:block; margin-bottom:6px;">${t.submitTitle}</strong>
+            <p style="margin:0 0 12px; font-size:14px; color:var(--muted);">${t.submitDesc}</p>
+            <a href="${SUBMIT_URL}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600;">${t.submitBtn}</a>
+          </div>
+        `;
+      }
+    }
+
+    function setEngine(eng) { state.engine = eng; state.page = 1; render(); }
+    function setQuery(q) { state.query = q; state.page = 1; render(); }
+    function goPage(p) { state.page = p; render(); window.scrollTo(0, 0); }
+
+    async function init() {
+      const savedTheme = localStorage.getItem('indie_theme');
+      if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+      state.lang = detectInitialLang();
+      render();
+      detectCountryLang();
+
+      try {
+        const res = await fetch('./data/feed.json?t=' + Math.floor(Date.now() / 60000));
+        if (res.ok) {
+          state.data = await res.json();
+          render();
+        }
+      } catch (e) {
+        console.warn('Could not load data/feed.json:', e);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
