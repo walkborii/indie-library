@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T22:51:20.203Z",
+  "updatedAt": "2026-12-23T22:54:38.671Z",
   "engines": {
     "WordPress": 1,
     "Textcube": 1
@@ -17,7 +17,7 @@
       "status": "ok"
     },
     {
-      "name": "예시 블로그 (Hugo)",
+      "name": "Lunamoth",
       "url": "http://lunamoth.com",
       "rss": "https://feeds.feedburner.com/Lunamoth",
       "engine": "Textcube",
@@ -69,7 +69,7 @@
       "title": "2026년 올해의 게임: lunamoth 에디션",
       "link": "http://lunamoth.biz/2325",
       "date": "2026-12-07T12:49:40.000Z",
-      "blogName": "예시 블로그 (Hugo)",
+      "blogName": "Lunamoth",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -78,7 +78,7 @@
       "title": "AKB48 - 奇跡が消えても (기적이 사라져도) 가사 한국어 번역",
       "link": "http://lunamoth.biz/2324",
       "date": "2026-12-02T15:15:40.000Z",
-      "blogName": "예시 블로그 (Hugo)",
+      "blogName": "Lunamoth",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -87,7 +87,7 @@
       "title": "2025년 올해의 게임: lunamoth 에디션",
       "link": "http://lunamoth.biz/2323",
       "date": "2025-12-13T12:39:22.000Z",
-      "blogName": "예시 블로그 (Hugo)",
+      "blogName": "Lunamoth",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -96,7 +96,7 @@
       "title": "TabHaiku",
       "link": "http://lunamoth.biz/2322",
       "date": "2025-10-01T13:31:27.000Z",
-      "blogName": "예시 블로그 (Hugo)",
+      "blogName": "Lunamoth",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -105,7 +105,7 @@
       "title": "스웨이드 2025 부산 국제 록 페스티벌 내한 공연 후기 | Suede at Busan International Rock Festival 2025",
       "link": "http://lunamoth.biz/2321",
       "date": "2025-09-28T07:53:58.000Z",
-      "blogName": "예시 블로그 (Hugo)",
+      "blogName": "Lunamoth",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -114,7 +114,7 @@
       "title": "MothNote",
       "link": "http://lunamoth.biz/2320",
       "date": "2025-09-01T07:34:00.000Z",
-      "blogName": "예시 블로그 (Hugo)",
+      "blogName": "Lunamoth",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -123,7 +123,7 @@
       "title": "LunaTools",
       "link": "http://lunamoth.biz/2319",
       "date": "2025-04-19T13:46:00.000Z",
-      "blogName": "예시 블로그 (Hugo)",
+      "blogName": "Lunamoth",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -132,7 +132,7 @@
       "title": "맞 5.2 (초경량 구글 크롬 마우스 제스처 확장 프로그램)",
       "link": "http://lunamoth.biz/2318",
       "date": "2025-04-13T12:52:17.000Z",
-      "blogName": "예시 블로그 (Hugo)",
+      "blogName": "Lunamoth",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -141,7 +141,7 @@
       "title": "2024년 올해 최고의 지름",
       "link": "http://lunamoth.biz/2317",
       "date": "2024-12-24T14:22:20.000Z",
-      "blogName": "예시 블로그 (Hugo)",
+      "blogName": "Lunamoth",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -150,7 +150,7 @@
       "title": "루나모스 @ 블루스카이",
       "link": "http://lunamoth.biz/2316",
       "date": "2024-11-27T07:07:45.000Z",
-      "blogName": "예시 블로그 (Hugo)",
+      "blogName": "Lunamoth",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"

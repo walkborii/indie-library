@@ -2,12 +2,12 @@
 <opml version="2.0">
   <head>
     <title>독립서재 - Subscriptions</title>
-    <dateCreated>Wed, 23 Dec 2026 22:51:20 GMT</dateCreated>
+    <dateCreated>Wed, 23 Dec 2026 22:54:38 GMT</dateCreated>
   </head>
   <body>
     <outline text="Self-hosted Personal Blogs">
       <outline type="rss" text="걷는보리 | 歩くぼり" title="걷는보리 | 歩くぼり" xmlUrl="https://walkbori.com/feed/" htmlUrl="https://walkbori.com" />
-      <outline type="rss" text="예시 블로그 (Hugo)" title="예시 블로그 (Hugo)" xmlUrl="https://feeds.feedburner.com/Lunamoth" htmlUrl="http://lunamoth.com" />
+      <outline type="rss" text="Lunamoth" title="Lunamoth" xmlUrl="https://feeds.feedburner.com/Lunamoth" htmlUrl="http://lunamoth.com" />
     </outline>
   </body>
 </opml>
