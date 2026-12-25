@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T00:37:37.651Z",
+  "updatedAt": "2026-12-25T10:37:16.365Z",
   "engines": {
     "WordPress": 1,
     "Textcube": 1
@@ -12,8 +12,8 @@
       "engine": "WordPress",
       "description": "조용히 읽고 쓰는 개인 기록",
       "lang": "ko",
-      "lastPostDate": "2026-12-20T01:30:27.000Z",
-      "postCount": 4,
+      "lastPostDate": "2026-12-25T09:53:28.000Z",
+      "postCount": 5,
       "status": "ok"
     },
     {
@@ -29,6 +29,15 @@
     }
   ],
   "posts": [
+    {
+      "title": "자신을 드러낸다는 것 | 自分をさらけ出すということ",
+      "link": "https://walkbori.com/3658/",
+      "date": "2026-12-25T09:53:28.000Z",
+      "blogName": "걷는보리 | 歩くぼり",
+      "blogUrl": "https://walkbori.com",
+      "engine": "WordPress",
+      "lang": "ko"
+    },
     {
       "title": "사랑은 비가 갠 뒤처럼 | 恋は雨上がりのように",
       "link": "https://walkbori.com/3598/",
