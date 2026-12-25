@@ -2,7 +2,7 @@ name: Update RSS Feeds & Deploy
 
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '0 * * * *' # 원하면 '17 */6 * * *' 등으로 변경
   push:
     branches: [ main ]
     paths:
@@ -42,21 +42,31 @@ jobs:
         run: npm run update
 
       - name: Commit updated feeds
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/feed.json feed.xml blogs.opml
-          git diff --staged --quiet || git commit -m "chore: update RSS feeds [skip ci]"
-          git push
+          if git diff --staged --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "변경된 글이 없어 커밋과 배포를 건너뜁니다."
+          else
+            git commit -m "chore: update RSS feeds [skip ci]"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Clean temporary files
+        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true'
         run: rm -rf node_modules
 
       - name: Upload artifact
+        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
 
       - name: Deploy to GitHub Pages
         id: deployment
+        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true'
         uses: actions/deploy-pages@v4
