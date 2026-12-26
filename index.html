@@ -121,7 +121,7 @@
       color: var(--text);
       font-size: 13.5px;
       padding: 4px 2px;
-      width: 170px;
+      width: 185px;
       outline: none;
     }
     .search:focus { border-bottom-color: var(--accent); }
@@ -180,6 +180,10 @@
       font-weight: 600;
     }
     .blog-name:hover { text-decoration: underline; }
+    .blog-author {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
     .blog-desc {
       margin: 4px 0 0;
       font-size: 14px;
@@ -274,7 +278,7 @@
   </div>
 
   <script>
-    // 등록 신청 폼 URL (구글 폼 또는 GitHub Issue URL을 여기에 넣으세요)
+    // 등록 신청 폼 URL (여기에 기존 구글 폼 주소를 넣어주세요)
     const SUBMIT_URL = 'https://forms.gle/BrFDLXQzw2rLfGg38';
 
     const I18N = {
@@ -285,7 +289,7 @@
         navRandom: '랜덤 글',
         navAbout: '소개 · 등록',
         all: '전체',
-        searchPlaceholder: '제목·블로그 검색',
+        searchPlaceholder: '제목·블로그·필명 검색',
         empty: '표시할 글이 없습니다.',
         prev: '이전',
         next: '다음',
@@ -321,7 +325,7 @@
         navRandom: 'ランダム',
         navAbout: '概要・登録',
         all: 'すべて',
-        searchPlaceholder: '記事・ブログ検索',
+        searchPlaceholder: '記事・ブログ・著者検索',
         empty: '表示する記事がありません。',
         prev: '前へ',
         next: '次へ',
@@ -357,7 +361,7 @@
         navRandom: 'Random',
         navAbout: 'About · Submit',
         all: 'All',
-        searchPlaceholder: 'Search posts or blogs',
+        searchPlaceholder: 'Search posts, blogs, authors',
         empty: 'No posts found.',
         prev: 'Prev',
         next: 'Next',
@@ -490,7 +494,10 @@
       const q = state.query.trim().toLowerCase();
       const filtered = (state.data.posts || []).filter(p => {
         const matchEngine = state.engine === 'ALL' || p.engine === state.engine;
-        const matchQuery = !q || p.title.toLowerCase().includes(q) || p.blogName.toLowerCase().includes(q);
+        const matchQuery = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.blogName.toLowerCase().includes(q) ||
+          (p.author || '').toLowerCase().includes(q);
         return matchEngine && matchQuery;
       });
 
@@ -507,8 +514,7 @@
                 <span class="post-date">${formatDate(p.date)}</span>
               </div>
               <div class="post-meta">
-                <a href="${escapeHtml(p.blogUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.blogName)}</a>
-                · ${escapeHtml(p.engine)}
+                <a href="${escapeHtml(p.blogUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.blogName)}</a>${p.author ? ` · ${escapeHtml(p.author)}` : ''} · ${escapeHtml(p.engine)}
               </div>
             </li>`).join('')}</ul>`
         : `<div class="empty">${t.empty}</div>`;
@@ -561,7 +567,9 @@
             ${blogs.map(b => `
               <li class="blog-item">
                 <div class="blog-head">
-                  <a class="blog-name" href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(b.name)}</a>
+                  <span>
+                    <a class="blog-name" href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(b.name)}</a>${b.author ? `<span class="blog-author"> · ${escapeHtml(b.author)}</span>` : ''}
+                  </span>
                   <span class="post-date">${escapeHtml(b.engine)}${b.lastPostDate ? ' · ' + formatDate(b.lastPostDate) : ''}</span>
                 </div>
                 ${b.description ? `<p class="blog-desc">${escapeHtml(b.description)}</p>` : ''}
