@@ -1,6 +1,7 @@
 [
   {
-    "name": "걷는보리 | 歩くぼり",
+    "name": "韓国から、日々の記録。",
+    "author": "걷는보리 | 歩くぼり",
     "url": "https://walkbori.com",
     "rss": "https://walkbori.com/feed/",
     "engine": "WordPress",
@@ -8,7 +9,8 @@
     "lang": "ko"
   },
   {
-    "name": "Lunamoth",
+    "name": "Lunamoth 4th",
+    "author": "Lunamoth",
     "url": "http://lunamoth.com",
     "rss": "https://feeds.feedburner.com/Lunamoth",
     "engine": "Textcube",
