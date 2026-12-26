@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-25T10:37:16.365Z",
+  "updatedAt": "2026-12-26T05:31:04.172Z",
   "engines": {
     "WordPress": 1,
     "Textcube": 1
   },
   "blogs": [
     {
-      "name": "걷는보리 | 歩くぼり",
+      "name": "韓国から、日々の記録。",
       "url": "https://walkbori.com",
       "rss": "https://walkbori.com/feed/",
       "engine": "WordPress",
@@ -17,7 +17,7 @@
       "status": "ok"
     },
     {
-      "name": "Lunamoth",
+      "name": "Lunamoth 4th",
       "url": "http://lunamoth.com",
       "rss": "https://feeds.feedburner.com/Lunamoth",
       "engine": "Textcube",
@@ -33,7 +33,7 @@
       "title": "자신을 드러낸다는 것 | 自分をさらけ出すということ",
       "link": "https://walkbori.com/3658/",
       "date": "2026-12-25T09:53:28.000Z",
-      "blogName": "걷는보리 | 歩くぼり",
+      "blogName": "韓国から、日々の記録。",
       "blogUrl": "https://walkbori.com",
       "engine": "WordPress",
       "lang": "ko"
@@ -42,7 +42,7 @@
       "title": "사랑은 비가 갠 뒤처럼 | 恋は雨上がりのように",
       "link": "https://walkbori.com/3598/",
       "date": "2026-12-20T01:30:27.000Z",
-      "blogName": "걷는보리 | 歩くぼり",
+      "blogName": "韓国から、日々の記録。",
       "blogUrl": "https://walkbori.com",
       "engine": "WordPress",
       "lang": "ko"
@@ -51,7 +51,7 @@
       "title": "캠핑카에서의 삶 | キャンピングカーでの暮らし",
       "link": "https://walkbori.com/3566/",
       "date": "2026-12-19T02:11:08.000Z",
-      "blogName": "걷는보리 | 歩くぼり",
+      "blogName": "韓国から、日々の記録。",
       "blogUrl": "https://walkbori.com",
       "engine": "WordPress",
       "lang": "ko"
@@ -60,7 +60,7 @@
       "title": "저녁에 할일 | 夜にやること",
       "link": "https://walkbori.com/3559/",
       "date": "2026-12-18T03:44:07.000Z",
-      "blogName": "걷는보리 | 歩くぼり",
+      "blogName": "韓国から、日々の記録。",
       "blogUrl": "https://walkbori.com",
       "engine": "WordPress",
       "lang": "ko"
@@ -69,7 +69,7 @@
       "title": "다시, 블로그를 열며 | また、ブログを始めながら",
       "link": "https://walkbori.com/1/",
       "date": "2026-12-16T10:54:32.000Z",
-      "blogName": "걷는보리 | 歩くぼり",
+      "blogName": "韓国から、日々の記録。",
       "blogUrl": "https://walkbori.com",
       "engine": "WordPress",
       "lang": "ko"
@@ -78,7 +78,7 @@
       "title": "2026년 올해의 게임: lunamoth 에디션",
       "link": "http://lunamoth.biz/2325",
       "date": "2026-12-07T12:49:40.000Z",
-      "blogName": "Lunamoth",
+      "blogName": "Lunamoth 4th",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -87,7 +87,7 @@
       "title": "AKB48 - 奇跡が消えても (기적이 사라져도) 가사 한국어 번역",
       "link": "http://lunamoth.biz/2324",
       "date": "2026-12-02T15:15:40.000Z",
-      "blogName": "Lunamoth",
+      "blogName": "Lunamoth 4th",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -96,7 +96,7 @@
       "title": "2025년 올해의 게임: lunamoth 에디션",
       "link": "http://lunamoth.biz/2323",
       "date": "2025-12-13T12:39:22.000Z",
-      "blogName": "Lunamoth",
+      "blogName": "Lunamoth 4th",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -105,7 +105,7 @@
       "title": "TabHaiku",
       "link": "http://lunamoth.biz/2322",
       "date": "2025-10-01T13:31:27.000Z",
-      "blogName": "Lunamoth",
+      "blogName": "Lunamoth 4th",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -114,7 +114,7 @@
       "title": "스웨이드 2025 부산 국제 록 페스티벌 내한 공연 후기 | Suede at Busan International Rock Festival 2025",
       "link": "http://lunamoth.biz/2321",
       "date": "2025-09-28T07:53:58.000Z",
-      "blogName": "Lunamoth",
+      "blogName": "Lunamoth 4th",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -123,7 +123,7 @@
       "title": "MothNote",
       "link": "http://lunamoth.biz/2320",
       "date": "2025-09-01T07:34:00.000Z",
-      "blogName": "Lunamoth",
+      "blogName": "Lunamoth 4th",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -132,7 +132,7 @@
       "title": "LunaTools",
       "link": "http://lunamoth.biz/2319",
       "date": "2025-04-19T13:46:00.000Z",
-      "blogName": "Lunamoth",
+      "blogName": "Lunamoth 4th",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -141,7 +141,7 @@
       "title": "맞 5.2 (초경량 구글 크롬 마우스 제스처 확장 프로그램)",
       "link": "http://lunamoth.biz/2318",
       "date": "2025-04-13T12:52:17.000Z",
-      "blogName": "Lunamoth",
+      "blogName": "Lunamoth 4th",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -150,7 +150,7 @@
       "title": "2024년 올해 최고의 지름",
       "link": "http://lunamoth.biz/2317",
       "date": "2024-12-24T14:22:20.000Z",
-      "blogName": "Lunamoth",
+      "blogName": "Lunamoth 4th",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -159,7 +159,7 @@
       "title": "루나모스 @ 블루스카이",
       "link": "http://lunamoth.biz/2316",
       "date": "2024-11-27T07:07:45.000Z",
-      "blogName": "Lunamoth",
+      "blogName": "Lunamoth 4th",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -168,7 +168,7 @@
       "title": "스웨이드 내한 공연 (Suede Live in Seoul) (2024년 8월 23일 KBS 아레나) 후기",
       "link": "http://lunamoth.biz/2315",
       "date": "2024-08-27T18:17:00.000Z",
-      "blogName": "Lunamoth",
+      "blogName": "Lunamoth 4th",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -177,7 +177,7 @@
       "title": "탭댄스 ver 3.2 (구글 크롬 탭 관련 확장 프로그램), 키보드 좌우키 페이지 이동 유저스크립트",
       "link": "http://lunamoth.biz/2314",
       "date": "2024-08-10T09:12:36.000Z",
-      "blogName": "Lunamoth",
+      "blogName": "Lunamoth 4th",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -186,7 +186,7 @@
       "title": "2023년에 구매한 것, 듣고, 보고, 갔던 곳 중에서 베스트",
       "link": "http://lunamoth.biz/2313",
       "date": "2023-12-29T09:31:42.000Z",
-      "blogName": "Lunamoth",
+      "blogName": "Lunamoth 4th",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -195,7 +195,7 @@
       "title": "lunamoth @ Threads",
       "link": "http://lunamoth.biz/2312",
       "date": "2023-07-07T10:33:34.000Z",
-      "blogName": "Lunamoth",
+      "blogName": "Lunamoth 4th",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
@@ -204,7 +204,7 @@
       "title": "lunamoth @ Bluesky",
       "link": "http://lunamoth.biz/2311",
       "date": "2023-05-08T09:26:00.000Z",
-      "blogName": "Lunamoth",
+      "blogName": "Lunamoth 4th",
       "blogUrl": "http://lunamoth.com",
       "engine": "Textcube",
       "lang": "ko"
