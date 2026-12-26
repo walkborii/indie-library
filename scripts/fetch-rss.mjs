@@ -3,9 +3,8 @@ import Parser from 'rss-parser';
 
 const SITE_TITLE = '독립서재';
 const SITE_URL = process.env.SITE_URL || 'https://walkborii.github.io/indie-library';
-const MAX_FETCH_PER_BLOG = 20;         // 1회 수집 시 RSS에서 확인할 최대 글 수
-const DEFAULT_MAX_POSTS_PER_BLOG = 200; // 블로그당 기본 누적 보관 최대 개수
-const MAX_TOTAL_POSTS = 5000;          // 전체 누적 보관 최대 개수
+const DEFAULT_MAX_POSTS_PER_BLOG = 200; // 기본값: 블로그 1곳당 최대 누적 보관 개수
+const MAX_TOTAL_POSTS = 5000;           // 전체 안전 한도
 const FETCH_TIMEOUT_MS = 12000;
 
 const parser = new Parser({
@@ -28,6 +27,13 @@ function cleanText(str = '') {
   return String(str).replace(/\s+/g, ' ').trim();
 }
 
+function extractAuthor(item) {
+  const raw = item.creator || item.author || item['dc:creator'] || '';
+  if (typeof raw === 'string') return cleanText(raw);
+  if (raw && typeof raw === 'object') return cleanText(raw.name || raw._ || '');
+  return '';
+}
+
 function parseDate(item) {
   const raw = item.isoDate || item.pubDate || item.date || item.updated;
   if (!raw) return null;
@@ -44,33 +50,6 @@ async function loadExistingFeed() {
   }
 }
 
-// updatedAt·일시적 통신 상태(status)를 제외하고 실제 콘텐츠 변화만 비교
-function normalizeForDiff(data) {
-  if (!data) return null;
-  return {
-    engines: data.engines || {},
-    blogs: (data.blogs || []).map((b) => ({
-      name: b.name || '',
-      url: b.url || '',
-      rss: b.rss || '',
-      engine: b.engine || '',
-      description: b.description || '',
-      lang: b.lang || 'ko',
-      lastPostDate: b.lastPostDate || null,
-      postCount: b.postCount || 0
-    })),
-    posts: (data.posts || []).map((p) => ({
-      title: p.title || '',
-      link: p.link || '',
-      date: p.date || null,
-      blogName: p.blogName || '',
-      blogUrl: p.blogUrl || '',
-      engine: p.engine || '',
-      lang: p.lang || 'ko'
-    }))
-  };
-}
-
 async function main() {
   const blogsRaw = await fs.readFile('blogs.json', 'utf-8');
   const blogs = JSON.parse(blogsRaw);
@@ -78,22 +57,26 @@ async function main() {
   const blogMap = new Map();
   for (const b of blogs) {
     const url = cleanText(b.url);
+    const customLimit = Number(b.maxPosts);
     blogMap.set(url, {
       name: cleanText(b.name),
+      author: cleanText(b.author || ''),
       url,
       rss: cleanText(b.rss),
       engine: cleanText(b.engine || 'Custom'),
       description: cleanText(b.description || ''),
       lang: b.lang || 'ko',
-      maxPosts: Number.isInteger(b.maxPosts) && b.maxPosts > 0 ? b.maxPosts : DEFAULT_MAX_POSTS_PER_BLOG
+      maxPosts: Number.isInteger(customLimit) && customLimit > 0
+        ? customLimit
+        : DEFAULT_MAX_POSTS_PER_BLOG
     });
   }
 
   // 1. 기존 누적 글 불러오기
-  const existingFeed = await loadExistingFeed();
-  const existingPosts = Array.isArray(existingFeed?.posts) ? existingFeed.posts : [];
-
+  const prevFeed = await loadExistingFeed();
+  const existingPosts = Array.isArray(prevFeed?.posts) ? prevFeed.posts : [];
   const postMap = new Map();
+
   for (const p of existingPosts) {
     const activeBlog = blogMap.get(cleanText(p.blogUrl));
     if (!activeBlog || !p.link) continue;
@@ -102,6 +85,7 @@ async function main() {
       link: cleanText(p.link),
       date: p.date || null,
       blogName: activeBlog.name,
+      author: activeBlog.author || cleanText(p.author || ''),
       blogUrl: activeBlog.url,
       engine: activeBlog.engine,
       lang: activeBlog.lang
@@ -113,7 +97,7 @@ async function main() {
   for (const blog of blogMap.values()) {
     try {
       const feed = await parser.parseURL(blog.rss);
-      const items = (feed.items || []).slice(0, MAX_FETCH_PER_BLOG);
+      const items = (feed.items || []).slice(0, blog.maxPosts);
       let fetched = 0;
 
       for (const item of items) {
@@ -123,12 +107,14 @@ async function main() {
 
         const dateObj = parseDate(item);
         const prev = postMap.get(link);
+        const rssAuthor = extractAuthor(item);
 
         postMap.set(link, {
           title,
           link,
           date: dateObj ? dateObj.toISOString() : (prev?.date || null),
           blogName: blog.name,
+          author: blog.author || rssAuthor || prev?.author || '',
           blogUrl: blog.url,
           engine: blog.engine,
           lang: blog.lang
@@ -136,47 +122,46 @@ async function main() {
         fetched++;
       }
       statusMap.set(blog.url, 'ok');
-      console.log(`[OK] ${blog.name} (${blog.engine}): ${fetched} posts fetched`);
+      console.log(`[OK] ${blog.name} (${blog.engine}, limit ${blog.maxPosts}): ${fetched} posts fetched`);
     } catch (err) {
       statusMap.set(blog.url, 'error');
       console.warn(`[WARN] Failed to fetch ${blog.name} (${blog.rss}): ${err.message}`);
     }
   }
 
-  // 3. 블로그별 최대 보관 개수(기본 200개) 적용 후 전체 최신순 정렬(최대 5,000개)
+  // 3. 블로그별 최대 누적 개수 적용
   const postsByBlog = new Map();
-  for (const post of postMap.values()) {
-    if (!postsByBlog.has(post.blogUrl)) postsByBlog.set(post.blogUrl, []);
-    postsByBlog.get(post.blogUrl).push(post);
+  for (const p of postMap.values()) {
+    if (!postsByBlog.has(p.blogUrl)) postsByBlog.set(p.blogUrl, []);
+    postsByBlog.get(p.blogUrl).push(p);
   }
 
-  const mergedPosts = [];
-  for (const [url, blog] of blogMap.entries()) {
-    const list = (postsByBlog.get(url) || []).sort((a, b) => {
+  const perBlogLimitedPosts = [];
+  for (const [blogUrl, list] of postsByBlog.entries()) {
+    const blog = blogMap.get(blogUrl);
+    const limit = blog ? blog.maxPosts : DEFAULT_MAX_POSTS_PER_BLOG;
+    list.sort((a, b) => {
       const ta = a.date ? new Date(a.date).getTime() : 0;
       const tb = b.date ? new Date(b.date).getTime() : 0;
       return tb - ta;
     });
-    mergedPosts.push(...list.slice(0, blog.maxPosts));
+    perBlogLimitedPosts.push(...list.slice(0, limit));
   }
 
-  mergedPosts.sort((a, b) => {
-    const ta = a.date ? new Date(a.date).getTime() : 0;
-    const tb = b.date ? new Date(b.date).getTime() : 0;
-    return tb - ta;
-  });
-  const limitedPosts = mergedPosts.slice(0, MAX_TOTAL_POSTS);
+  // 4. 전체 최신순 정렬 후 안전 한도(5,000개) 적용
+  const limitedPosts = perBlogLimitedPosts
+    .sort((a, b) => {
+      const ta = a.date ? new Date(a.date).getTime() : 0;
+      const tb = b.date ? new Date(b.date).getTime() : 0;
+      return tb - ta;
+    })
+    .slice(0, MAX_TOTAL_POSTS);
 
-  // 4. 블로그별 최근 발행일·누적 글 수 계산
-  const enrichedBlogs = Array.from(blogMap.values()).map((blog) => {
+  // 5. 블로그별 통계 정리
+  const enrichedBlogs = Array.from(blogMap.values()).map(({ maxPosts, ...blog }) => {
     const blogPosts = limitedPosts.filter((p) => p.blogUrl === blog.url);
     return {
-      name: blog.name,
-      url: blog.url,
-      rss: blog.rss,
-      engine: blog.engine,
-      description: blog.description,
-      lang: blog.lang,
+      ...blog,
       lastPostDate: blogPosts[0]?.date || null,
       postCount: blogPosts.length,
       status: statusMap.get(blog.url) || 'ok'
@@ -188,6 +173,21 @@ async function main() {
     engineCounts[b.engine] = (engineCounts[b.engine] || 0) + 1;
   }
 
+  // 6. 기존 데이터와 변경 사항 비교 (달라진 게 없으면 파일 덮어쓰기 생략)
+  const prevComparable = prevFeed
+    ? JSON.stringify({ engines: prevFeed.engines, blogs: prevFeed.blogs, posts: prevFeed.posts })
+    : '';
+  const nextComparable = JSON.stringify({
+    engines: engineCounts,
+    blogs: enrichedBlogs,
+    posts: limitedPosts
+  });
+
+  if (prevComparable === nextComparable) {
+    console.log('No changes detected. Skipping file updates.');
+    return;
+  }
+
   const outputData = {
     updatedAt: new Date().toISOString(),
     engines: engineCounts,
@@ -195,27 +195,19 @@ async function main() {
     posts: limitedPosts
   };
 
-  // 5. 실제 변경 사항이 없으면 파일을 건드리지 않고 종료
-  const prevSnapshot = JSON.stringify(normalizeForDiff(existingFeed));
-  const nextSnapshot = JSON.stringify(normalizeForDiff(outputData));
-
-  if (prevSnapshot === nextSnapshot) {
-    console.log('[SKIP] No new posts or blog changes. Skipping file writes.');
-    return;
-  }
-
   await fs.mkdir('data', { recursive: true });
   await fs.writeFile('data/feed.json', JSON.stringify(outputData, null, 2), 'utf-8');
 
-  // 6. 통합 RSS 2.0 (최신 50개)
+  // 7. 통합 RSS 2.0 (최신 50개)
   const rssItems = limitedPosts.slice(0, 50).map((p) => {
     const pubDate = p.date ? new Date(p.date).toUTCString() : new Date().toUTCString();
+    const metaDesc = `${p.blogName}${p.author ? ` · ${p.author}` : ''} (${p.engine})`;
     return `    <item>
       <title>${escapeXml(p.title)}</title>
       <link>${escapeXml(p.link)}</link>
       <guid isPermaLink="true">${escapeXml(p.link)}</guid>
       <pubDate>${pubDate}</pubDate>
-      <description>${escapeXml(`${p.blogName} (${p.engine})`)}</description>
+      <description>${escapeXml(metaDesc)}</description>
     </item>`;
   }).join('\n');
 
@@ -232,7 +224,7 @@ ${rssItems}
 `;
   await fs.writeFile('feed.xml', rssXml, 'utf-8');
 
-  // 7. OPML
+  // 8. OPML
   const outlines = enrichedBlogs.map((b) =>
     `      <outline type="rss" text="${escapeXml(b.name)}" title="${escapeXml(b.name)}" xmlUrl="${escapeXml(b.rss)}" htmlUrl="${escapeXml(b.url)}" />`
   ).join('\n');
