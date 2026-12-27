@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T09:51:24.828Z",
+  "updatedAt": "2026-12-27T10:26:19.603Z",
   "engines": {
     "WordPress": 1,
     "Textcube": 1
@@ -15,7 +15,7 @@
       "lang": "ko",
       "lastPostDate": "2026-12-25T09:53:28.000Z",
       "postCount": 5,
-      "status": "error"
+      "status": "ok"
     },
     {
       "name": "Lunamoth 4th",
