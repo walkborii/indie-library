@@ -216,7 +216,7 @@ async function main() {
   <channel>
     <title>${escapeXml(SITE_TITLE)}</title>
     <link>${escapeXml(SITE_URL)}</link>
-    <description>Self-hosted personal blogs meta feed</description>
+    <description>Non-commercial personal blogs meta feed</description>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${rssItems}
   </channel>
@@ -236,7 +236,7 @@ ${rssItems}
     <dateCreated>${new Date().toUTCString()}</dateCreated>
   </head>
   <body>
-    <outline text="Self-hosted Personal Blogs">
+    <outline text="Personal Blogs">
 ${outlines}
     </outline>
   </body>
