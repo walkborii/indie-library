@@ -1,8 +1,8 @@
 import fs from 'node:fs/promises';
 import Parser from 'rss-parser';
 
-const SITE_TITLE = '독립서재';
-const SITE_URL = process.env.SITE_URL || 'https://walkborii.github.io/indie-library';
+const SITE_TITLE = '도서관';
+const SITE_URL = process.env.SITE_URL || 'https://library.walkbori.com';
 const DEFAULT_MAX_POSTS_PER_BLOG = 200; // 기본값: 블로그 1곳당 최대 누적 보관 개수
 const MAX_TOTAL_POSTS = 5000;           // 전체 안전 한도
 const FETCH_TIMEOUT_MS = 12000;
@@ -10,7 +10,7 @@ const FETCH_TIMEOUT_MS = 12000;
 const parser = new Parser({
   timeout: FETCH_TIMEOUT_MS,
   headers: {
-    'User-Agent': 'IndieLibraryRSSBot/1.0 (+https://github.com)'
+    'User-Agent': 'WalkboriLibraryRSSBot/1.0 (+https://library.walkbori.com)'
   }
 });
 
