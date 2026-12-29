@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T02:47:42.760Z",
+  "updatedAt": "2026-12-29T12:44:33.941Z",
   "engines": {
     "WordPress": 1,
     "Textcube": 1
@@ -13,8 +13,8 @@
       "engine": "WordPress",
       "description": "조용히 읽고 쓰는 개인 기록",
       "lang": "ko",
-      "lastPostDate": "2026-12-28T02:02:34.000Z",
-      "postCount": 6,
+      "lastPostDate": "2026-12-29T11:42:31.000Z",
+      "postCount": 7,
       "status": "ok"
     },
     {
@@ -31,6 +31,16 @@
     }
   ],
   "posts": [
+    {
+      "title": "하루하루는 성실하게, 인생 전체는 되는대로 | 一日一日は誠実に、人生全体はなるようになるままに",
+      "link": "https://walkbori.com/3647/",
+      "date": "2026-12-29T11:42:31.000Z",
+      "blogName": "韓国から、日々の記録。",
+      "author": "걷는보리 | 歩くぼり",
+      "blogUrl": "https://walkbori.com",
+      "engine": "WordPress",
+      "lang": "ko"
+    },
     {
       "title": "2026년 52주차 일상 | 2026年 52週目の日常",
       "link": "https://walkbori.com/3615/",
