@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T12:44:33.941Z",
+  "updatedAt": "2026-12-30T12:39:35.142Z",
   "engines": {
     "WordPress": 1,
     "Textcube": 1
@@ -13,8 +13,8 @@
       "engine": "WordPress",
       "description": "조용히 읽고 쓰는 개인 기록",
       "lang": "ko",
-      "lastPostDate": "2026-12-29T11:42:31.000Z",
-      "postCount": 7,
+      "lastPostDate": "2026-12-30T12:28:20.000Z",
+      "postCount": 8,
       "status": "ok"
     },
     {
@@ -31,6 +31,16 @@
     }
   ],
   "posts": [
+    {
+      "title": "투자에 관해서 생각해 보고 있습니다 | 投資について考えています。",
+      "link": "https://walkbori.com/3689/",
+      "date": "2026-12-30T12:28:20.000Z",
+      "blogName": "韓国から、日々の記録。",
+      "author": "걷는보리 | 歩くぼり",
+      "blogUrl": "https://walkbori.com",
+      "engine": "WordPress",
+      "lang": "ko"
+    },
     {
       "title": "하루하루는 성실하게, 인생 전체는 되는대로 | 一日一日は誠実に、人生全体はなるようになるままに",
       "link": "https://walkbori.com/3647/",
