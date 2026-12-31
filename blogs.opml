@@ -2,12 +2,13 @@
 <opml version="2.0">
   <head>
     <title>도서관 - Subscriptions</title>
-    <dateCreated>Thu, 31 Dec 2026 02:36:52 GMT</dateCreated>
+    <dateCreated>Thu, 31 Dec 2026 02:44:57 GMT</dateCreated>
   </head>
   <body>
     <outline text="Personal Blogs">
       <outline type="rss" text="韓国から、日々の記録。" title="韓国から、日々の記録。" xmlUrl="https://walkbori.com/feed/" htmlUrl="https://walkbori.com" />
       <outline type="rss" text="꽃잎은 비가 되어" title="꽃잎은 비가 되어" xmlUrl="https://writeinlife.com/feed" htmlUrl="https://writeinlife.com" />
+      <outline type="rss" text="eeyore&apos;s mind" title="eeyore&apos;s mind" xmlUrl="https://eeyoremind.com/feed/" htmlUrl="https://eeyoremind.com" />
     </outline>
   </body>
 </opml>
