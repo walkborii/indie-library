@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T02:44:57.845Z",
+  "updatedAt": "2026-12-31T06:52:33.849Z",
   "engines": {
     "WordPress": 3
   },
@@ -26,7 +26,7 @@
       "lang": "ko",
       "lastPostDate": "2026-12-30T12:55:49.000Z",
       "postCount": 10,
-      "status": "ok"
+      "status": "error"
     },
     {
       "name": "eeyore's mind",
